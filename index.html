@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Apakah aku selamat dalam perkuliahan hari ini?</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding-top: 18vh;
+      background: #0f0f0f;
+      color: #eaeaea;
+    }
+    h1 {
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    #result {
+      font-size: 1.6em;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      line-height: 1.4;
+    }
+    .negative {
+      color: #ff4d4d;
+    }
+    .positive {
+      color: #4dff88;
+    }
+    button {
+      font-size: 1em;
+      padding: 0.7em 1.6em;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: #eee;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Apakah aku selamat dalam perkuliahan hari ini?</h1>
+
+<div id="result"></div>
+
+<button onclick="checkFate()">Cek Ulang</button>
+
+<script>
+  const negative = [
+    "Kamu tidak selamat. Deadline muncul seperti jumpscare.",
+    "Hari ini kamu tumbang karena mengira bisa santai.",
+    "Tidak selamat. Kurang tidur akhirnya menagih utang.",
+    "Kamu kalah hari ini. Bukan personal, ini sistemik.",
+    "Tidak selamat. Jadwal dibuat oleh orang yang membenci waktu luang.",
+    "Kamu tumbang. Satu tugas kecil berubah jadi bencana.",
+    "Tidak selamat. Kamu bertahan, tapi dengan harga mental."
+  ];
+
+  const positive = [
+    "Kamu selamat hari ini. Jangan biasakan.",
+    "Kamu lolos. Entah kenapa.",
+    "Kamu selamat, tapi jangan besar kepala."
+  ];
+
+  let lastMessage = "";
+
+  function pickDifferent(list) {
+    if (list.length === 1) return list[0];
+    let pick;
+    do {
+      pick = list[Math.floor(Math.random() * list.length)];
+    } while (pick === lastMessage);
+    return pick;
+  }
+
+  function checkFate() {
+    const roll = Math.random();
+    const resultEl = document.getElementById("result");
+    let message, emoji;
+
+    if (roll < 0.75) {
+      message = pickDifferent(negative);
+      emoji = " 😞";
+      resultEl.className = "negative";
+    } else {
+      message = pickDifferent(positive);
+      emoji = " 😊";
+      resultEl.className = "positive";
+    }
+
+    resultEl.innerText = message + emoji;
+    lastMessage = message;
+  }
+
+  // auto cek saat halaman dibuka
+  checkFate();
+</script>
+
+</body>
+</html>
